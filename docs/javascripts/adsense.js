@@ -8,7 +8,9 @@
     var ADSENSE_SCRIPT_SELECTOR = 'script[src*="pagead/js/adsbygoogle.js"]';
     var MIN_TEXT_LENGTH = 800;
     var LONG_ARTICLE_TEXT_LENGTH = 2600;
+    var AD_LOAD_MARGIN = '600px 0px';
     var lastInitializedUrl = '';
+    var adsenseScriptFailed = false;
 
     if (!AD_SLOT) {
         console.warn('[AdSense] Missing data-ad-slot id.');
@@ -57,28 +59,53 @@
             element.remove();
         });
 
-        var adUnits = [];
+        var adContainers = [];
 
         if (textLength >= LONG_ARTICLE_TEXT_LENGTH) {
             var midpoint = findMidpointTarget(article);
             if (midpoint) {
-                var midAd = createAdUnit('mid');
-                midpoint.insertAdjacentElement('afterend', midAd.container);
-                adUnits.push(midAd);
+                var midAd = createAdContainer('mid');
+                midpoint.insertAdjacentElement('afterend', midAd);
+                adContainers.push(midAd);
             }
         }
 
-        var endAd = createAdUnit('end');
-        article.appendChild(endAd.container);
-        adUnits.push(endAd);
+        var endAd = createAdContainer('end');
+        article.appendChild(endAd);
+        adContainers.push(endAd);
         lastInitializedUrl = currentUrl;
 
-        ensureAdsenseScript(function () {
-            adUnits.forEach(renderAd);
-        }, function () {
-            adUnits.forEach(function (unit) {
-                unit.container.remove();
+        observeAdContainers(adContainers);
+    }
+
+    function observeAdContainers(containers) {
+        if (typeof IntersectionObserver !== 'function') {
+            containers.forEach(requestAd);
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                observer.unobserve(entry.target);
+                requestAd(entry.target);
             });
+        }, { rootMargin: AD_LOAD_MARGIN });
+
+        containers.forEach(function (container) {
+            observer.observe(container);
+        });
+    }
+
+    function requestAd(container) {
+        ensureAdsenseScript(function () {
+            if (container.isConnected) {
+                renderAd(createAdUnit(container));
+            }
+        }, function () {
+            container.remove();
         });
     }
 
@@ -136,12 +163,15 @@
         return candidates[Math.floor(candidates.length * 0.55)];
     }
 
-    function createAdUnit(position) {
+    function createAdContainer(position) {
         var container = document.createElement('div');
         container.className = 'adsense-container adsense-container--' + position;
         container.setAttribute('aria-label', 'Advertisement');
         container.setAttribute('data-adsense-position', position);
+        return container;
+    }
 
+    function createAdUnit(container) {
         var ad = document.createElement('ins');
         ad.className = 'adsbygoogle';
         ad.style.display = 'block';
@@ -174,6 +204,11 @@
     }
 
     function ensureAdsenseScript(onLoad, onError) {
+        if (adsenseScriptFailed) {
+            onError();
+            return;
+        }
+
         if (window.adsbygoogle && typeof window.adsbygoogle.push === 'function') {
             onLoad();
             return;
@@ -184,7 +219,10 @@
 
         if (existingScript) {
             existingScript.addEventListener('load', onLoad, { once: true });
-            existingScript.addEventListener('error', onError, { once: true });
+            existingScript.addEventListener('error', function () {
+                adsenseScriptFailed = true;
+                onError();
+            }, { once: true });
             return;
         }
 
@@ -195,7 +233,10 @@
         script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
             encodeURIComponent(AD_CLIENT);
         script.addEventListener('load', onLoad, { once: true });
-        script.addEventListener('error', onError, { once: true });
+        script.addEventListener('error', function () {
+            adsenseScriptFailed = true;
+            onError();
+        }, { once: true });
         document.head.appendChild(script);
     }
 
