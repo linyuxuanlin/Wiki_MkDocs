@@ -1,8 +1,12 @@
+---
+description: "Learn how semiconductor ATE checks signal-pin continuity and VDD-to-ground shorts, with force-current and force-voltage test methods."
+---
+
 # Continuity Test
 
 > This post was originally written in English.
 
-Continuity test contains open/short test and power pin short test. The former checks the signal pins, while the latter checks the power pin.
+In semiconductor automated test equipment (ATE), a continuity test checks whether the tester makes electrical contact with the device under test (DUT) and whether any pins are shorted. The signal-pin open/short test forces a small current through a protection diode and measures the voltage. The power-pin short test applies a small voltage to VDD and measures the current before normal power-up.
 
 ## Open/Short Continuity Test
 
