@@ -13,8 +13,8 @@
     <language>zh</language>
 
     
-    <pubDate>Sun, 29 Nov 2026 14:11:37 -0000</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 14:11:37 -0000</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 14:17:48 -0000</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:17:48 -0000</lastBuildDate>
     <ttl>1440</ttl>
 
     
@@ -30,6 +30,77 @@
     
 
     
+    
+    <item>
+      <title>Continuity Test</title>
+      
+      
+      
+      
+      <description>&lt;h1 id=&#34;continuity-test&#34;&gt;Continuity Test&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This post was originally written in English.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;In semiconductor automated test equipment (ATE), a continuity test checks whether the tester makes electrical contact with the device under test (DUT) and whether any pins are shorted. The signal-pin open/short test forces a small current through a protection diode and measures the voltage. The power-pin short test applies a small voltage to VDD and measures the current before normal power-up.&lt;/p&gt;
+&lt;h2 id=&#34;openshort-continuity-test&#34;&gt;Open/Short Continuity Test&lt;/h2&gt;
+&lt;p&gt;Open/short continuity test is to confirm the electronical contact between tester and DUT, and whether if short-circuit existed to other pins or to ground.&lt;/p&gt;
+&lt;h3 id=&#34;test-method&#34;&gt;Test Method&lt;/h3&gt;
+&lt;p&gt;Open/short continuity test is performed with testing the protection diodes (diodes to VDD and to GND). Usually use PPMU with VBT code (also can be tested using PE and functional pattern).&lt;/p&gt;
+&lt;h4 id=&#34;test-through-gnd-protection-diode&#34;&gt;Test through GND protection diode&lt;/h4&gt;
+&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220909003924.png&#34; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Force 0V to all other pins that are not tested (include power pin).&lt;/li&gt;
+&lt;li&gt;Force a small negative current (-100uA) on the Pin Under Test (with voltage clamp).&lt;/li&gt;
+&lt;li&gt;Meaure voltage on the Pin Under Test：&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;-0.2V)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Midband(-1.5V~-0.2V&lt;/strong&gt;): PASS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;-1.5V)&lt;/strong&gt;: FAIL (Open)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4 id=&#34;test-through-vdd-protection-diode&#34;&gt;Test through VDD protection diode&lt;/h4&gt;
+&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220909004139.png&#34; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Force 0V to all other pins that are not tested (include power pin).&lt;/li&gt;
+&lt;li&gt;Force a small positive current (+100uA) on the Pin Under Test (with voltage clamp).&lt;/li&gt;
+&lt;li&gt;Meaure voltage on the Pin Under Test：&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;1.5V)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Midband(0.2V~1.5V)&lt;/strong&gt;: PASS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;0.2V)&lt;/strong&gt;: FAIL (Open)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;power-pin-short-test&#34;&gt;Power Pin Short Test&lt;/h2&gt;
+&lt;p&gt;Power pin short test is to check if there is a short-circuit from VDD to GND pin, which will cause damagement to DUT or tester. Power pin short test always run immediately after open/short continuity test, and when it fails, device power will be shut off and the DUT will be rejected.&lt;/p&gt;
+&lt;h3 id=&#34;test-method_1&#34;&gt;Test Method&lt;/h3&gt;
+&lt;p&gt;Power Pin Short Test is performed by applying a small voltage to VDD, and measure the current into it, to check if a short-circuit existed. Usually use DCVI with VBT code.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220910155805.png&#34; /&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Apply a small voltage to VDD (100mV) (with current clamp).&lt;/li&gt;
+&lt;li&gt;Force all other pins to 0V with PPMU.&lt;/li&gt;
+&lt;li&gt;Measure current flowing into VDD pin:&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;20uA)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Midband(-1uA~20uA)&lt;/strong&gt;: PASS&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;-1uA)&lt;/strong&gt;: FAIL&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;references-acknowledgements&#34;&gt;References &amp;amp; Acknowledgements&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;The Fundamentals Of Digital Semiconductor Testing&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;Fundamentals of Testing Using ATE&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Original: &lt;a href=&#34;https://wiki-power.com/&#34;&gt;https://wiki-power.com/&lt;/a&gt;&lt;br /&gt;
+This post is protected by &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC BY-NC-SA 4.0&lt;/a&gt; agreement, should be reproduced with attribution.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <link>https://wiki-power.com/Continuity_Test/?utm_source=documentation&amp;utm_medium=RSS&amp;utm_campaign=feed-syndication</link>
+      <pubDate>Sun, 29 Nov 2026 14:15:22 +0000</pubDate>
+      <source url="https://wiki-power.com/feed_rss_updated.xml">Power's Wiki</source>
+      
+      <guid isPermaLink="true">https://wiki-power.com/Continuity_Test/</guid>
+      
+    </item>
     
     <item>
       <title>Home</title>
@@ -2521,77 +2592,6 @@ A：总利润收入：¥16.66……&lt;/p&gt;
       <source url="https://wiki-power.com/feed_rss_updated.xml">Power's Wiki</source>
       
       <guid isPermaLink="true">https://wiki-power.com/BookJourney-%E4%BA%8C%E6%89%8B%E4%B9%A6%E5%95%86%E5%9F%8E%E5%B0%8F%E7%A8%8B%E5%BA%8F/</guid>
-      
-    </item>
-    
-    <item>
-      <title>Continuity Test</title>
-      
-      
-      
-      
-      <description>&lt;h1 id=&#34;continuity-test&#34;&gt;Continuity Test&lt;/h1&gt;
-&lt;blockquote&gt;
-&lt;p&gt;This post was originally written in English.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Continuity test contains open/short test and power pin short test. The former checks the signal pins, while the latter checks the power pin.&lt;/p&gt;
-&lt;h2 id=&#34;openshort-continuity-test&#34;&gt;Open/Short Continuity Test&lt;/h2&gt;
-&lt;p&gt;Open/short continuity test is to confirm the electronical contact between tester and DUT, and whether if short-circuit existed to other pins or to ground.&lt;/p&gt;
-&lt;h3 id=&#34;test-method&#34;&gt;Test Method&lt;/h3&gt;
-&lt;p&gt;Open/short continuity test is performed with testing the protection diodes (diodes to VDD and to GND). Usually use PPMU with VBT code (also can be tested using PE and functional pattern).&lt;/p&gt;
-&lt;h4 id=&#34;test-through-gnd-protection-diode&#34;&gt;Test through GND protection diode&lt;/h4&gt;
-&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220909003924.png&#34; /&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Force 0V to all other pins that are not tested (include power pin).&lt;/li&gt;
-&lt;li&gt;Force a small negative current (-100uA) on the Pin Under Test (with voltage clamp).&lt;/li&gt;
-&lt;li&gt;Meaure voltage on the Pin Under Test：&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;-0.2V)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Midband(-1.5V~-0.2V&lt;/strong&gt;): PASS&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;-1.5V)&lt;/strong&gt;: FAIL (Open)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h4 id=&#34;test-through-vdd-protection-diode&#34;&gt;Test through VDD protection diode&lt;/h4&gt;
-&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220909004139.png&#34; /&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Force 0V to all other pins that are not tested (include power pin).&lt;/li&gt;
-&lt;li&gt;Force a small positive current (+100uA) on the Pin Under Test (with voltage clamp).&lt;/li&gt;
-&lt;li&gt;Meaure voltage on the Pin Under Test：&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;1.5V)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Midband(0.2V~1.5V)&lt;/strong&gt;: PASS&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;0.2V)&lt;/strong&gt;: FAIL (Open)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2 id=&#34;power-pin-short-test&#34;&gt;Power Pin Short Test&lt;/h2&gt;
-&lt;p&gt;Power pin short test is to check if there is a short-circuit from VDD to GND pin, which will cause damagement to DUT or tester. Power pin short test always run immediately after open/short continuity test, and when it fails, device power will be shut off and the DUT will be rejected.&lt;/p&gt;
-&lt;h3 id=&#34;test-method_1&#34;&gt;Test Method&lt;/h3&gt;
-&lt;p&gt;Power Pin Short Test is performed by applying a small voltage to VDD, and measure the current into it, to check if a short-circuit existed. Usually use DCVI with VBT code.&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&#34;&#34; src=&#34;https://media.wiki-power.com/img/20220910155805.png&#34; /&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Apply a small voltage to VDD (100mV) (with current clamp).&lt;/li&gt;
-&lt;li&gt;Force all other pins to 0V with PPMU.&lt;/li&gt;
-&lt;li&gt;Measure current flowing into VDD pin:&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Higher than max spec(&amp;gt;20uA)&lt;/strong&gt;: FAIL (Short)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Midband(-1uA~20uA)&lt;/strong&gt;: PASS&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Lower than min spec(&amp;lt;-1uA)&lt;/strong&gt;: FAIL&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2 id=&#34;references-acknowledgements&#34;&gt;References &amp;amp; Acknowledgements&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;em&gt;The Fundamentals Of Digital Semiconductor Testing&lt;/em&gt;&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;Fundamentals of Testing Using ATE&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Original: &lt;a href=&#34;https://wiki-power.com/&#34;&gt;https://wiki-power.com/&lt;/a&gt;&lt;br /&gt;
-This post is protected by &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC BY-NC-SA 4.0&lt;/a&gt; agreement, should be reproduced with attribution.&lt;/p&gt;
-&lt;/blockquote&gt;</description>
-      <link>https://wiki-power.com/Continuity_Test/?utm_source=documentation&amp;utm_medium=RSS&amp;utm_campaign=feed-syndication</link>
-      <pubDate>Sat, 06 Apr 2024 12:54:18 +0000</pubDate>
-      <source url="https://wiki-power.com/feed_rss_updated.xml">Power's Wiki</source>
-      
-      <guid isPermaLink="true">https://wiki-power.com/Continuity_Test/</guid>
       
     </item>
     

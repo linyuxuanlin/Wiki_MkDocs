@@ -13,8 +13,8 @@
     <language>zh</language>
 
     
-    <pubDate>Sun, 29 Nov 2026 14:11:37 -0000</pubDate>
-    <lastBuildDate>Sun, 29 Nov 2026 14:11:37 -0000</lastBuildDate>
+    <pubDate>Sun, 29 Nov 2026 14:17:48 -0000</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:17:48 -0000</lastBuildDate>
     <ttl>1440</ttl>
 
     
@@ -3337,7 +3337,7 @@ A：总利润收入：¥16.66……&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;This post was originally written in English.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Continuity test contains open/short test and power pin short test. The former checks the signal pins, while the latter checks the power pin.&lt;/p&gt;
+&lt;p&gt;In semiconductor automated test equipment (ATE), a continuity test checks whether the tester makes electrical contact with the device under test (DUT) and whether any pins are shorted. The signal-pin open/short test forces a small current through a protection diode and measures the voltage. The power-pin short test applies a small voltage to VDD and measures the current before normal power-up.&lt;/p&gt;
 &lt;h2 id=&#34;openshort-continuity-test&#34;&gt;Open/Short Continuity Test&lt;/h2&gt;
 &lt;p&gt;Open/short continuity test is to confirm the electronical contact between tester and DUT, and whether if short-circuit existed to other pins or to ground.&lt;/p&gt;
 &lt;h3 id=&#34;test-method&#34;&gt;Test Method&lt;/h3&gt;
