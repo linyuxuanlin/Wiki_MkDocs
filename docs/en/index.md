@@ -1,5 +1,6 @@
 ---
 title: "Home"
+description: "Power’s Wiki is a technical knowledge base with practical guides on circuit and PCB design, semiconductor testing, STM32, Linux, Docker, and home labs."
 hide:
   - navigation
   - toc
