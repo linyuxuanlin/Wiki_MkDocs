@@ -1,5 +1,6 @@
 ---
 title: "Home"
+description: "Power’s Wiki 是面向硬件与嵌入式开发者的技术知识库，收录模拟与数字电路、PCB 设计、半导体测试、STM32、Linux、Docker 和 HomeLab 自托管的教程与实践笔记。"
 hide:
   - navigation
   - toc
