@@ -4,3 +4,35 @@
   {{ super() }}
   <link rel="preload" href="{{ 'stylesheets/NotoSansSC-UI-subset.woff' | url }}" as="font" type="font/woff" crossorigin>
 {% endblock %}
+
+{% block footer %}
+  {% if page and page.parent and not page.is_homepage %}
+    {% set related = namespace(pages=[]) %}
+    {% for sibling in page.parent.children %}
+      {% if sibling.is_page and not sibling.is_index and sibling != page
+          and sibling != page.previous_page and sibling != page.next_page %}
+        {% set related.pages = related.pages + [sibling] %}
+      {% endif %}
+    {% endfor %}
+    {% if related.pages %}
+      {% set titles = {
+        'zh': '同主题阅读',
+        'en': 'More on this topic',
+        'es': 'Más sobre este tema',
+        'ar': 'المزيد حول هذا الموضوع'
+      } %}
+      {% set heading = titles.get(config.theme.language, titles.en) %}
+      <nav class="md-grid md-typeset" aria-labelledby="wiki-related-reading">
+        <div class="md-content__inner">
+          <h2 id="wiki-related-reading">{{ heading }}</h2>
+          <ul>
+            {% for sibling in related.pages[:3] %}
+              <li><a href="{{ sibling.url | url }}">{{ sibling.title | striptags }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </nav>
+    {% endif %}
+  {% endif %}
+  {{ super() }}
+{% endblock %}
