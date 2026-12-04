@@ -32,6 +32,28 @@
           </ul>
         </div>
       </nav>
+      {% if config.extra.analytics and config.extra.analytics.provider == "google" %}
+        <script>
+          (function () {
+            var relatedReading = document.currentScript.previousElementSibling;
+
+            function sendAnalyticsEvent() {
+              window.dataLayer.push(arguments);
+            }
+
+            relatedReading.addEventListener('click', function (event) {
+              var link = event.target.closest('a[href]');
+              if (!link || !event.isTrusted || !window.dataLayer) {
+                return;
+              }
+
+              sendAnalyticsEvent('event', 'related_article_click', {
+                destination_path: link.pathname
+              });
+            });
+          })();
+        </script>
+      {% endif %}
     {% endif %}
   {% endif %}
   {{ super() }}
