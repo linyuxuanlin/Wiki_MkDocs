@@ -2,10 +2,42 @@
 
 {% block extrahead %}
   {{ super() }}
+  <style>
+    .wiki-related {
+      border-top: 1px solid var(--md-default-fg-color--lightest);
+      margin-top: 0;
+      padding-top: 0.8rem;
+    }
+    .wiki-related h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+    }
+    .wiki-related a {
+      align-items: baseline;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+    }
+    .wiki-related a:hover,
+    .wiki-related a:focus-visible {
+      text-decoration: underline;
+    }
+  </style>
   <link rel="preload" href="{{ 'stylesheets/NotoSansSC-UI-subset.woff' | url }}" as="font" type="font/woff" crossorigin>
 {% endblock %}
 
-{% block footer %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {% if "navigation.path" in features %}
+      {% include "partials/path.html" %}
+    {% endif %}
+    <article class="md-content__inner md-typeset">
+      {% block content %}
+        {% include "partials/content.html" %}
+      {% endblock %}
+    </article>
   {% if page and page.parent and not page.is_homepage %}
     {% set related = namespace(pages=[]) %}
     {% for sibling in page.parent.children %}
@@ -22,15 +54,14 @@
         'ar': 'المزيد حول هذا الموضوع'
       } %}
       {% set heading = titles.get(config.theme.language, titles.en) %}
-      <nav class="md-grid md-typeset" aria-labelledby="wiki-related-reading">
-        <div class="md-content__inner">
-          <h2 id="wiki-related-reading">{{ heading }}</h2>
-          <ul>
-            {% for sibling in related.pages[:3] %}
-              <li><a href="{{ sibling.url | url }}">{{ sibling.title | striptags }}</a></li>
-            {% endfor %}
-          </ul>
-        </div>
+      <nav class="md-content__inner md-typeset wiki-related" aria-labelledby="wiki-related-reading">
+        <h2 id="wiki-related-reading">{{ heading }}</h2>
+        {% for sibling in related.pages[:3] %}
+          <a href="{{ sibling.url | url }}">
+            <span>{{ sibling.title | striptags }}</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        {% endfor %}
       </nav>
       {% if config.extra.analytics and config.extra.analytics.provider == "google" %}
         <script>
@@ -56,5 +87,5 @@
       {% endif %}
     {% endif %}
   {% endif %}
-  {{ super() }}
+  </div>
 {% endblock %}
